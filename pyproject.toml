@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-forge"
+version = "0.1.0"
+description = "A Python SDK for building, registering, and deploying LangGraph-based ReAct agents"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Agent Forge Contributors"},
+]
+keywords = ["agents", "llm", "langgraph", "mcp", "ai", "gemini", "react"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+# Core dependencies — Gemini is the default LLM provider
+dependencies = [
+    "langchain-core>=0.3",
+    "langchain-google-genai>=2.0",   # default: Gemini via google-generativeai
+    "langgraph>=0.2",
+    "mcp>=1.0",                      # Anthropic MCP Python library
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.0",
+    "python-dotenv>=1.0",
+    "starlette>=0.40",               # required for MCP SSE transport
+]
+
+[project.optional-dependencies]
+# Optional LLM providers
+openai     = ["langchain-openai>=0.2"]
+anthropic  = ["langchain-anthropic>=0.3"]
+
+# Optional data connector
+snowflake  = ["snowflake-connector-python>=3.0"]
+
+# Install everything
+all = [
+    "langchain-openai>=0.2",
+    "langchain-anthropic>=0.3",
+    "snowflake-connector-python>=3.0",
+]
+
+# Development extras
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "httpx>=0.27",          # for FastAPI test client
+    "ruff>=0.4",
+    "mypy>=1.10",
+]
+
+[project.scripts]
+# CLI entrypoint for the MCP server
+agent-forge-mcp = "agent_forge.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agent_forge*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
